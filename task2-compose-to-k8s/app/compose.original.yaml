@@ -1,0 +1,8 @@
+# Original compose file from the Docker getting-started tutorial (BEFORE changes)
+services:
+  web:
+    build: .
+    ports:
+      - "8000:5000"
+  redis:
+    image: "redis:alpine"

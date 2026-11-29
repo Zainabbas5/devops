@@ -1,0 +1,12 @@
+# Modified compose file (AFTER changes a, b, c)
+# Replace zainabbas98 with your Docker Hub username before running kompose.
+services:
+  web:
+    image: zainabbas98/compose-web:v1   # (a) build -> image from registry
+    restart: always                                  # (b) always restart policy
+    ports:
+      - "8000:5000"
+  redis:
+    image: "redis:alpine"
+    ports:                                           # (c) ports for redis
+      - "6379:6379"

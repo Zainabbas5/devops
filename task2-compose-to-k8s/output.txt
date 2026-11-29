@@ -1,0 +1,461 @@
+$ kompose version
+bash: line 1: /home/zainabbas/.local/bin/kompose: Permission denied
+
+$ docker build -t zainabbas98/compose-web:v1 app
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile:
+#1 transferring dockerfile: 312B 0.1s done
+#1 DONE 0.6s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-alpine
+#2 DONE 7.8s
+
+#3 [internal] load .dockerignore
+#3 transferring context:
+#3 transferring context: 2B done
+#3 DONE 0.4s
+
+#4 [1/5] FROM docker.io/library/python:3.12-alpine@sha256:c5ba3deef00c7758561a0f03c26f44f10589263d40e732b8748e0d1f38f6dd89
+#4 resolve docker.io/library/python:3.12-alpine@sha256:c5ba3deef00c7758561a0f03c26f44f10589263d40e732b8748e0d1f38f6dd89
+#4 ...
+
+#5 [internal] load build context
+#5 transferring context: 1.54kB 0.0s done
+#5 DONE 0.5s
+
+#4 [1/5] FROM docker.io/library/python:3.12-alpine@sha256:c5ba3deef00c7758561a0f03c26f44f10589263d40e732b8748e0d1f38f6dd89
+#4 resolve docker.io/library/python:3.12-alpine@sha256:c5ba3deef00c7758561a0f03c26f44f10589263d40e732b8748e0d1f38f6dd89 0.5s done
+#4 DONE 1.5s
+
+#4 [1/5] FROM docker.io/library/python:3.12-alpine@sha256:c5ba3deef00c7758561a0f03c26f44f10589263d40e732b8748e0d1f38f6dd89
+#4 sha256:cc36311dc778ba4d60f5286dc5de96f657c8f9ac4a0bd62ce0f9606aae0d4418 0B / 248B 0.2s
+#4 sha256:113b91713f05dfc8999a7dd895088c7afb068e656eb1c802fab15c92d3e5c4e1 0B / 13.78MB 0.2s
+#4 sha256:aa121b1b1cdb977b7ae6ba67331cfbf474c3d8060e5d90c833a9abdf86370a60 0B / 411.99kB 0.2s
+#4 sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17 0B / 3.85MB 0.2s
+#4 sha256:cc36311dc778ba4d60f5286dc5de96f657c8f9ac4a0bd62ce0f9606aae0d4418 248B / 248B 0.7s done
+#4 sha256:113b91713f05dfc8999a7dd895088c7afb068e656eb1c802fab15c92d3e5c4e1 1.05MB / 13.78MB 5.1s
+#4 sha256:aa121b1b1cdb977b7ae6ba67331cfbf474c3d8060e5d90c833a9abdf86370a60 0B / 411.99kB 5.3s
+#4 sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17 0B / 3.85MB 5.3s
+#4 sha256:113b91713f05dfc8999a7dd895088c7afb068e656eb1c802fab15c92d3e5c4e1 1.05MB / 13.78MB 10.2s
+#4 sha256:aa121b1b1cdb977b7ae6ba67331cfbf474c3d8060e5d90c833a9abdf86370a60 0B / 411.99kB 10.4s
+#4 sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17 0B / 3.85MB 10.4s
+#4 sha256:113b91713f05dfc8999a7dd895088c7afb068e656eb1c802fab15c92d3e5c4e1 1.05MB / 13.78MB 15.3s
+#4 sha256:aa121b1b1cdb977b7ae6ba67331cfbf474c3d8060e5d90c833a9abdf86370a60 0B / 411.99kB 15.5s
+#4 sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17 0B / 3.85MB 15.5s
+#4 sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17 0B / 3.85MB 21.2s
+#4 sha256:113b91713f05dfc8999a7dd895088c7afb068e656eb1c802fab15c92d3e5c4e1 1.05MB / 13.78MB 21.3s
+#4 sha256:aa121b1b1cdb977b7ae6ba67331cfbf474c3d8060e5d90c833a9abdf86370a60 0B / 411.99kB 21.3s
+#4 sha256:aa121b1b1cdb977b7ae6ba67331cfbf474c3d8060e5d90c833a9abdf86370a60 411.99kB / 411.99kB 24.4s done
+#4 sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17 0B / 3.85MB 26.3s
+#4 sha256:113b91713f05dfc8999a7dd895088c7afb068e656eb1c802fab15c92d3e5c4e1 1.05MB / 13.78MB 26.4s
+#4 sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17 1.05MB / 3.85MB 30.2s
+#4 sha256:113b91713f05dfc8999a7dd895088c7afb068e656eb1c802fab15c92d3e5c4e1 1.05MB / 13.78MB 31.5s
+#4 sha256:113b91713f05dfc8999a7dd895088c7afb068e656eb1c802fab15c92d3e5c4e1 2.10MB / 13.78MB 33.3s
+#4 sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17 1.05MB / 3.85MB 35.3s
+#4 sha256:113b91713f05dfc8999a7dd895088c7afb068e656eb1c802fab15c92d3e5c4e1 2.10MB / 13.78MB 38.4s
+#4 sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17 1.05MB / 3.85MB 40.4s
+#4 sha256:113b91713f05dfc8999a7dd895088c7afb068e656eb1c802fab15c92d3e5c4e1 2.10MB / 13.78MB 43.5s
+#4 sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17 1.76MB / 3.85MB 43.7s
+#4 sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17 2.10MB / 3.85MB 43.8s
+#4 sha256:113b91713f05dfc8999a7dd895088c7afb068e656eb1c802fab15c92d3e5c4e1 3.15MB / 13.78MB 46.1s
+#4 sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17 2.10MB / 3.85MB 48.9s
+#4 sha256:113b91713f05dfc8999a7dd895088c7afb068e656eb1c802fab15c92d3e5c4e1 3.15MB / 13.78MB 51.2s
+#4 sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17 3.15MB / 3.85MB 51.2s
+#4 sha256:113b91713f05dfc8999a7dd895088c7afb068e656eb1c802fab15c92d3e5c4e1 4.19MB / 13.78MB 53.4s
+#4 sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17 3.15MB / 3.85MB 56.3s
+#4 sha256:113b91713f05dfc8999a7dd895088c7afb068e656eb1c802fab15c92d3e5c4e1 4.19MB / 13.78MB 58.5s
+#4 sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17 3.15MB / 3.85MB 61.4s
+#4 sha256:113b91713f05dfc8999a7dd895088c7afb068e656eb1c802fab15c92d3e5c4e1 4.19MB / 13.78MB 64.1s
+#4 sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17 3.15MB / 3.85MB 66.5s
+#4 sha256:113b91713f05dfc8999a7dd895088c7afb068e656eb1c802fab15c92d3e5c4e1 4.19MB / 13.78MB 69.2s
+#4 sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17 3.85MB / 3.85MB 69.5s done
+#4 extracting sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17
+#4 extracting sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17 0.5s done
+#4 extracting sha256:aa121b1b1cdb977b7ae6ba67331cfbf474c3d8060e5d90c833a9abdf86370a60
+#4 extracting sha256:aa121b1b1cdb977b7ae6ba67331cfbf474c3d8060e5d90c833a9abdf86370a60 0.5s done
+#4 sha256:113b91713f05dfc8999a7dd895088c7afb068e656eb1c802fab15c92d3e5c4e1 4.19MB / 13.78MB 74.3s
+#4 sha256:113b91713f05dfc8999a7dd895088c7afb068e656eb1c802fab15c92d3e5c4e1 4.19MB / 13.78MB 79.4s
+#4 sha256:113b91713f05dfc8999a7dd895088c7afb068e656eb1c802fab15c92d3e5c4e1 4.19MB / 13.78MB 84.5s
+#4 sha256:113b91713f05dfc8999a7dd895088c7afb068e656eb1c802fab15c92d3e5c4e1 4.19MB / 13.78MB 89.7s
+#4 sha256:113b91713f05dfc8999a7dd895088c7afb068e656eb1c802fab15c92d3e5c4e1 4.19MB / 13.78MB 94.8s
+#4 sha256:113b91713f05dfc8999a7dd895088c7afb068e656eb1c802fab15c92d3e5c4e1 4.19MB / 13.78MB 99.9s
+#4 sha256:113b91713f05dfc8999a7dd895088c7afb068e656eb1c802fab15c92d3e5c4e1 4.19MB / 13.78MB 104.9s
+#4 sha256:113b91713f05dfc8999a7dd895088c7afb068e656eb1c802fab15c92d3e5c4e1 5.24MB / 13.78MB 105.3s
+#4 sha256:113b91713f05dfc8999a7dd895088c7afb068e656eb1c802fab15c92d3e5c4e1 6.29MB / 13.78MB 108.9s
+#4 sha256:113b91713f05dfc8999a7dd895088c7afb068e656eb1c802fab15c92d3e5c4e1 7.34MB / 13.78MB 112.5s
+#4 sha256:113b91713f05dfc8999a7dd895088c7afb068e656eb1c802fab15c92d3e5c4e1 7.34MB / 13.78MB 117.6s
+#4 sha256:113b91713f05dfc8999a7dd895088c7afb068e656eb1c802fab15c92d3e5c4e1 8.39MB / 13.78MB 118.9s
+#4 sha256:113b91713f05dfc8999a7dd895088c7afb068e656eb1c802fab15c92d3e5c4e1 8.39MB / 13.78MB 123.9s
+#4 sha256:113b91713f05dfc8999a7dd895088c7afb068e656eb1c802fab15c92d3e5c4e1 8.39MB / 13.78MB 129.7s
+#4 sha256:113b91713f05dfc8999a7dd895088c7afb068e656eb1c802fab15c92d3e5c4e1 8.39MB / 13.78MB 134.7s
+#4 sha256:113b91713f05dfc8999a7dd895088c7afb068e656eb1c802fab15c92d3e5c4e1 8.39MB / 13.78MB 145.4s
+#4 sha256:113b91713f05dfc8999a7dd895088c7afb068e656eb1c802fab15c92d3e5c4e1 8.39MB / 13.78MB 150.5s
+#4 sha256:113b91713f05dfc8999a7dd895088c7afb068e656eb1c802fab15c92d3e5c4e1 8.39MB / 13.78MB 160.9s
+#4 sha256:113b91713f05dfc8999a7dd895088c7afb068e656eb1c802fab15c92d3e5c4e1 8.39MB / 13.78MB 165.9s
+#4 sha256:113b91713f05dfc8999a7dd895088c7afb068e656eb1c802fab15c92d3e5c4e1 9.44MB / 13.78MB 168.0s
+#4 sha256:113b91713f05dfc8999a7dd895088c7afb068e656eb1c802fab15c92d3e5c4e1 9.44MB / 13.78MB 173.1s
+#4 sha256:113b91713f05dfc8999a7dd895088c7afb068e656eb1c802fab15c92d3e5c4e1 10.49MB / 13.78MB 176.4s
+#4 sha256:113b91713f05dfc8999a7dd895088c7afb068e656eb1c802fab15c92d3e5c4e1 11.53MB / 13.78MB 178.1s
+#4 sha256:113b91713f05dfc8999a7dd895088c7afb068e656eb1c802fab15c92d3e5c4e1 12.58MB / 13.78MB 181.4s
+#4 sha256:113b91713f05dfc8999a7dd895088c7afb068e656eb1c802fab15c92d3e5c4e1 13.63MB / 13.78MB 185.1s
+#4 sha256:113b91713f05dfc8999a7dd895088c7afb068e656eb1c802fab15c92d3e5c4e1 13.78MB / 13.78MB 185.9s done
+#4 DONE 187.7s
+
+#4 [1/5] FROM docker.io/library/python:3.12-alpine@sha256:c5ba3deef00c7758561a0f03c26f44f10589263d40e732b8748e0d1f38f6dd89
+#4 extracting sha256:113b91713f05dfc8999a7dd895088c7afb068e656eb1c802fab15c92d3e5c4e1
+#4 extracting sha256:113b91713f05dfc8999a7dd895088c7afb068e656eb1c802fab15c92d3e5c4e1 6.0s done
+#4 DONE 193.6s
+
+#4 [1/5] FROM docker.io/library/python:3.12-alpine@sha256:c5ba3deef00c7758561a0f03c26f44f10589263d40e732b8748e0d1f38f6dd89
+#4 extracting sha256:cc36311dc778ba4d60f5286dc5de96f657c8f9ac4a0bd62ce0f9606aae0d4418
+#4 extracting sha256:cc36311dc778ba4d60f5286dc5de96f657c8f9ac4a0bd62ce0f9606aae0d4418 0.4s done
+#4 DONE 194.1s
+
+#6 [2/5] WORKDIR /code
+#6 DONE 5.0s
+
+#7 [3/5] COPY requirements.txt requirements.txt
+#7 DONE 2.4s
+
+#8 [4/5] RUN pip install -r requirements.txt
+#8 23.25 Collecting flask (from -r requirements.txt (line 1))
+#8 24.28   Downloading flask-3.1.3-py3-none-any.whl.metadata (3.2 kB)
+#8 25.16 Collecting redis (from -r requirements.txt (line 2))
+#8 25.51   Downloading redis-8.2.0-py3-none-any.whl.metadata (18 kB)
+#8 26.01 Collecting blinker>=1.9.0 (from flask->-r requirements.txt (line 1))
+#8 26.69   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+#8 27.62 Collecting click>=8.1.3 (from flask->-r requirements.txt (line 1))
+#8 28.27   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#8 33.79 Collecting itsdangerous>=2.2.0 (from flask->-r requirements.txt (line 1))
+#8 34.05   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+#8 34.73 Collecting jinja2>=3.1.2 (from flask->-r requirements.txt (line 1))
+#8 35.01   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+#8 36.81 Collecting markupsafe>=2.1.1 (from flask->-r requirements.txt (line 1))
+#8 37.07   Downloading markupsafe-3.0.4-cp312-cp312-musllinux_1_2_x86_64.whl.metadata (2.7 kB)
+#8 38.13 Collecting werkzeug>=3.1.0 (from flask->-r requirements.txt (line 1))
+#8 38.44   Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+#8 38.85 Downloading flask-3.1.3-py3-none-any.whl (103 kB)
+#8 39.81 Downloading redis-8.2.0-py3-none-any.whl (732 kB)
+#8 43.87    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 732.9/732.9 kB 204.5 kB/s eta 0:00:00
+#8 44.17 Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+#8 44.47 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#8 45.33 Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+#8 45.71 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+#8 46.73 Downloading markupsafe-3.0.4-cp312-cp312-musllinux_1_2_x86_64.whl (23 kB)
+#8 47.04 Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+#8 47.98 Installing collected packages: redis, markupsafe, itsdangerous, click, blinker, werkzeug, jinja2, flask
+#8 51.02 Successfully installed blinker-1.9.0 click-8.5.1 flask-3.1.3 itsdangerous-2.2.0 jinja2-3.1.6 markupsafe-3.0.4 redis-8.2.0 werkzeug-3.1.9
+#8 51.03 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#8 63.84 
+#8 63.84 [notice] A new release of pip is available: 25.0.1 -> 26.3
+#8 63.84 [notice] To update, run: pip install --upgrade pip
+#8 DONE 65.6s
+
+#9 [5/5] COPY . .
+#9 DONE 1.4s
+
+#10 exporting to image
+#10 exporting layers
+#10 exporting layers 5.5s done
+#10 exporting manifest sha256:186a166f528fae9ef9c9be2d953415359195c7958d7de962c6a795b2f9f42a7a 0.1s done
+#10 exporting config sha256:b6e53cb6bda43c654ea5d56bb837359e71b0f0c0f15a4adbafd76d4afca8f31d
+#10 exporting config sha256:b6e53cb6bda43c654ea5d56bb837359e71b0f0c0f15a4adbafd76d4afca8f31d 0.1s done
+#10 exporting attestation manifest sha256:fa77c2736326ea97369b99ea55e792e5ec79fa086b3b9d8690d6d9724cbdb390
+#10 exporting attestation manifest sha256:fa77c2736326ea97369b99ea55e792e5ec79fa086b3b9d8690d6d9724cbdb390 0.3s done
+#10 exporting manifest list sha256:a9e0d18fe9aa9572b3372bfbf0c0b71176760d6d93d76fefe8e6ed399cc19504
+#10 exporting manifest list sha256:a9e0d18fe9aa9572b3372bfbf0c0b71176760d6d93d76fefe8e6ed399cc19504 0.2s done
+#10 naming to docker.io/zainabbas98/compose-web:v1
+#10 naming to docker.io/zainabbas98/compose-web:v1 0.0s done
+#10 unpacking to docker.io/zainabbas98/compose-web:v1
+#10 unpacking to docker.io/zainabbas98/compose-web:v1 6.3s done
+#10 DONE 12.9s
+
+The push refers to repository [docker.io/zainabbas98/compose-web]
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+aa121b1b1cdb: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+881fc932939e: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+881fc932939e: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+881fc932939e: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+881fc932939e: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+881fc932939e: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+aa121b1b1cdb: Waiting
+881fc932939e: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+881fc932939e: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+aa121b1b1cdb: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+aa121b1b1cdb: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+aa121b1b1cdb: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+881fc932939e: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+aa121b1b1cdb: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+881fc932939e: Waiting
+881fc932939e: Waiting
+aa121b1b1cdb: Waiting
+004b26f0f4dd: Waiting
+44136fa355b3: Waiting
+push access denied, repository does not exist or may require authorization: server message: insufficient_scope: authorization failed
+$ kompose convert -f compose.yaml -o k8s-generated/
+bash: line 1: /home/zainabbas/.local/bin/kompose: Permission denied
+
+$ ls k8s-generated
+ls: cannot access 'k8s-generated': No such file or directory
+
+$ kubectl apply -f k8s/
+deployment.apps/redis created
+service/redis created
+deployment.apps/web created
+service/web created
+
+$ kubectl rollout status deployment/web --timeout=180s
+Waiting for deployment "web" rollout to finish: 0 of 3 updated replicas are available...
+error: timed out waiting for the condition
+
+$ kubectl scale deployment web --replicas=3

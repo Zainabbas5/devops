@@ -1,0 +1,27 @@
+# Based on `kompose convert` output, manually edited: replicas 3 + labels/ports cleaned.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  labels:
+    io.kompose.service: web
+spec:
+  replicas: 3                       # manually scaled 1 -> 3
+  selector:
+    matchLabels:
+      io.kompose.service: web
+  template:
+    metadata:
+      labels:
+        io.kompose.service: web
+    spec:
+      restartPolicy: Always         # from compose `restart: always`
+      containers:
+        - name: web
+          image: zainabbas98/compose-web:v1
+          ports:
+            - containerPort: 5000
+              protocol: TCP
+          env:
+            - name: REDIS_HOST
+              value: redis          # resolved by Kubernetes DNS via the redis Service

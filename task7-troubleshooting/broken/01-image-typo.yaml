@@ -1,0 +1,20 @@
+# BUG 1: wrong image tag -> ImagePullBackOff
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app1
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: app1
+  template:
+    metadata:
+      labels:
+        app: app1
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.99.99-doesnotexist
+          ports:
+            - containerPort: 80

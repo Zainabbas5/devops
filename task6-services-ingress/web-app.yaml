@@ -1,0 +1,45 @@
+# ClusterIP Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: web-clusterip
+spec:
+  type: ClusterIP
+  selector:
+    io.kompose.service: web
+  ports:
+    - port: 80
+      targetPort: 5000
+---
+# NodePort Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: web-nodeport
+spec:
+  type: NodePort
+  selector:
+    io.kompose.service: web
+  ports:
+    - port: 80
+      targetPort: 5000
+      nodePort: 30090
+---
+# Ingress
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: web-ingress
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: web.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: web-clusterip
+                port:
+                  number: 80
