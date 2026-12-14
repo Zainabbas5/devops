@@ -1,0 +1,116 @@
+$ kubectl get nodes -o wide
+NAME           STATUS   ROLES           AGE     VERSION   INTERNAL-IP    EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION                    CONTAINER-RUNTIME
+minikube       Ready    control-plane   24h     v1.37.0   192.168.49.2   <none>        Debian GNU/Linux 12 (bookworm)   6.19.10-300.fc44.x86_64 (amd64)   containerd://2.3.4
+minikube-m02   Ready    <none>          5h33m   v1.37.0   192.168.49.3   <none>        Debian GNU/Linux 12 (bookworm)   6.19.10-300.fc44.x86_64 (amd64)   containerd://2.3.4
+
+$ kubectl get pods -o wide
+NAME                         READY   STATUS    RESTARTS   AGE   IP           NODE           NOMINATED NODE   READINESS GATES
+nginx-app-594c6dfcf4-ntntk   1/1     Running   0          94m   10.244.1.2   minikube-m02   <none>           <none>
+nginx-app-594c6dfcf4-nxh6s   1/1     Running   0          94m   10.244.0.6   minikube       <none>           <none>
+nginx-app-594c6dfcf4-qmg85   1/1     Running   0          79m   10.244.1.4   minikube-m02   <none>           <none>
+
+$ kubectl describe deployment nginx-app
+Name:                   nginx-app
+Namespace:              default
+CreationTimestamp:      Wed, 25 Nov 2026 18:11:40 +0500
+Labels:                 app=nginx-app
+Annotations:            deployment.kubernetes.io/revision: 1
+Selector:               app=nginx-app
+Replicas:               3 desired | 3 updated | 3 total | 3 available | 0 unavailable
+StrategyType:           RollingUpdate
+MinReadySeconds:        0
+RollingUpdateStrategy:  25% max unavailable, 25% max surge
+Pod Template:
+  Labels:  app=nginx-app
+  Containers:
+   nginx:
+    Image:         nginx
+    Port:          <none>
+    Host Port:     <none>
+    Environment:   <none>
+    Mounts:        <none>
+  Volumes:         <none>
+  Node-Selectors:  <none>
+  Tolerations:     <none>
+Conditions:
+  Type           Status  Reason
+  ----           ------  ------
+  Progressing    True    NewReplicaSetAvailable
+  Available      True    MinimumReplicasAvailable
+OldReplicaSets:  <none>
+NewReplicaSet:   nginx-app-594c6dfcf4 (3/3 replicas created)
+Events:          <none>
+
+$ kubectl describe pod nginx-app-594c6dfcf4-ntntk
+Name:             nginx-app-594c6dfcf4-ntntk
+Namespace:        default
+Priority:         0
+Service Account:  default
+Node:             minikube-m02/192.168.49.3
+Start Time:       Wed, 25 Nov 2026 18:11:40 +0500
+Labels:           app=nginx-app
+                  pod-template-hash=594c6dfcf4
+Annotations:      <none>
+Status:           Running
+IP:               10.244.1.2
+IPs:
+  IP:           10.244.1.2
+Controlled By:  ReplicaSet/nginx-app-594c6dfcf4
+Containers:
+  nginx:
+    Container ID:   containerd://7024de4880b428056533c843b5a84d3484d8f8610e990e28ada381368f1b58cb
+    Image:          nginx
+    Image ID:       docker.io/library/nginx@sha256:6a3df739b6312289e87d70947d900669c1b3087474ece5814b9c01bbf2e6dde3
+    Port:           <none>
+    Host Port:      <none>
+    State:          Running
+      Started:      Wed, 25 Nov 2026 18:16:50 +0500
+    Ready:          True
+    Restart Count:  0
+    Environment:    <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-drkgt (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       True 
+  ContainersReady             True 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-drkgt:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   BestEffort
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason        Age   From             Message
+  ----     ------        ----  ----             -------
+  Warning  NodeNotReady  21m   node-controller  Node is not ready
+
+$ kubectl get pods -l app=nginx-app -o custom-columns=POD:.metadata.name,POD_IP:.status.podIP,NODE:.spec.nodeName,NODE_IP:.status.hostIP,IMAGE:.spec.containers[0].image
+POD                          POD_IP       NODE           NODE_IP        IMAGE
+nginx-app-594c6dfcf4-ntntk   10.244.1.2   minikube-m02   192.168.49.3   nginx
+nginx-app-594c6dfcf4-nxh6s   10.244.0.6   minikube       192.168.49.2   nginx
+nginx-app-594c6dfcf4-qmg85   10.244.1.4   minikube-m02   192.168.49.3   nginx
+
+$ kubectl get svc
+NAME            TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)   AGE
+kubernetes      ClusterIP   10.96.0.1      <none>        443/TCP   24h
+nginx-service   ClusterIP   10.97.104.13   <none>        80/TCP    84m
+
+# Self-healing: delete nginx-app-594c6dfcf4-ntntk and watch ReplicaSet create a replacement
+$ kubectl delete pod nginx-app-594c6dfcf4-ntntk
+pod "nginx-app-594c6dfcf4-ntntk" deleted from default namespace
+
+$ kubectl get pods -o wide
+NAME                         READY   STATUS              RESTARTS   AGE   IP           NODE           NOMINATED NODE   READINESS GATES
+nginx-app-594c6dfcf4-nxh6s   1/1     Running             0          95m   10.244.0.6   minikube       <none>           <none>
+nginx-app-594c6dfcf4-qmg85   1/1     Running             0          79m   10.244.1.4   minikube-m02   <none>           <none>
+nginx-app-594c6dfcf4-s2g7f   0/1     ContainerCreating   0          15s   <none>       minikube-m02   <none>           <none>
+

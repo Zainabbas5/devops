@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: web
+  labels:
+    io.kompose.service: web
+spec:
+  type: NodePort                    # kompose default is ClusterIP; NodePort lets us test from outside
+  ports:
+    - name: "8000"
+      port: 8000
+      targetPort: 5000
+      nodePort: 30800
+  selector:
+    io.kompose.service: web
