@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lawn-frontend
+  namespace: lawn-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: lawn-frontend
+  template:
+    metadata:
+      labels:
+        app: lawn-frontend
+    spec:
+      containers:
+        - name: lawn-frontend
+          image: zainabbas98/lawn-designer-frontend:latest
+          ports:
+            - containerPort: 80

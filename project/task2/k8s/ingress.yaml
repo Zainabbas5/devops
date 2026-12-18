@@ -1,0 +1,25 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: lawn-ingress
+  namespace: lawn-app
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: lawndesigner.local
+      http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: lawn-backend
+                port:
+                  number: 5000
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: lawn-frontend
+                port:
+                  number: 80
