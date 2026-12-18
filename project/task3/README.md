@@ -18,3 +18,6 @@ Automatically build and publish a new Docker image for the Lawn Designer Dashboa
 
 ## Result
 Creating a new GitHub Release on this repository triggers the workflow end to end: new backend and frontend images are built and pushed to Docker Hub, then the running Kubernetes Deployments are restarted and come back up with the new image, with no manual steps required.
+
+## Note on the first CI/CD run
+On the very first release-triggered run, the GitHub Actions deploy job (self-hosted runner) reported a failure on the `kubectl rollout status` step with "client connection lost" / "watch ended with error". This is a transient issue caused by this VM's limited CPU resources under load (seen repeatedly throughout this assignment, including during the original cluster setup and upgrade), not a configuration problem. Checking the cluster directly with `kubectl get pods -n lawn-app` immediately afterward confirmed the rollout had in fact completed successfully: new backend and frontend pods were Running, old pods were Terminating, and the app (re-tested via curl and in the browser) was serving the newly built image.
