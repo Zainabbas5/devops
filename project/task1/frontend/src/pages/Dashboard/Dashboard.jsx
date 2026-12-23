@@ -57,7 +57,7 @@ export default function Dashboard() {
 
   const recentProjects = projects.slice(0, 3);
   const hour = new Date().getHours();
-  const greeting = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
+  const greeting = (hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening') + ' (CI/CD Demo v2)';
 
   const completedCount = stats?.byStatus?.find((s) => s._id === 'completed')?.count ?? 0;
   const inProgressCount = stats?.byStatus?.find((s) => s._id === 'in-progress')?.count ?? 0;
