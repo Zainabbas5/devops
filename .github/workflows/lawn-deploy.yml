@@ -23,7 +23,7 @@ jobs:
         run: |
           VERSION="v1.0.$(date +%s)"
           gh release create "$VERSION" \
-            --title "$VERSION - Auto Release" \
+            --title "$VERSION - Lawn Designer Dashboard" \
             --notes "Automatically created on push to main branch" \
             --target main
 
