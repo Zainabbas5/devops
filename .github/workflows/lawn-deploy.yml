@@ -1,34 +1,12 @@
 name: Build, Push and Deploy Lawn Designer Dashboard
 
 on:
-  push:
-    branches: [main]
   release:
     types: [published]
   workflow_dispatch:
 
 jobs:
-  create-release:
-    if: github.event_name == 'push'
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - name: Create new release
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          VERSION="v1.0.$(date +%s)"
-          gh release create "$VERSION" \
-            --title "$VERSION - Lawn Designer Dashboard" \
-            --notes "Automatically created on push to main branch" \
-            --target main
-
   build-and-push:
-    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
@@ -63,7 +41,6 @@ jobs:
 
   deploy:
     needs: build-and-push
-    if: github.event_name != 'push'
     runs-on: self-hosted
     steps:
       - name: Roll out new backend image
